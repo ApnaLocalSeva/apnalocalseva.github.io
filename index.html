@@ -3638,7 +3638,7 @@ onkeydown="if(event.key==='Enter'){event.preventDefault();if(validateCustomerPho
   <div class="field">
     <label data-t="service">Service</label>
     <select id="requestCategory"
-      onchange="selectedCategory=this.value;updateRequestSubcategories();renderCategories();renderCards();clearRequestFieldError('requestCategoryError');$('preferredWorkerGender').dataset.guideShown='';$('requestIssue').dataset.guideShown='';focusNextRequestField()">
+      onchange="if(selectedCategory!==this.value)clearPreferredWorker();selectedCategory=this.value;updateRequestSubcategories();renderCategories();renderCards();clearRequestFieldError('requestCategoryError');$('preferredWorkerGender').dataset.guideShown='';$('requestIssue').dataset.guideShown='';focusNextRequestField()">
     </select>
     <small class="field-error" id="requestCategoryError"></small>
   </div>
@@ -4873,6 +4873,7 @@ function getSelectedWorkerSubcategories() {
   }
 
 function pickCategory(v, focusAddress) {
+  if (selectedCategory !== v) clearPreferredWorker();
   selectedCategory = v;
   $('categoryChooser').classList.remove('category-attention');
   $('requestCategory').value = v;
