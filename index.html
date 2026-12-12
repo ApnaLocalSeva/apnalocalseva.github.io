@@ -1645,7 +1645,7 @@ text-align: center;
 .marketing-columns {
   display: grid;
   grid-template-columns:
-    minmax(240px, 1fr) // marketing area first colomn width size
+    minmax(240px, 1fr)
     minmax(190px, 1.15fr)
     minmax(190px, 1.2fr)
     minmax(250px, 1.15fr);
@@ -1779,17 +1779,17 @@ text-align: center;
   margin-right: 2px;
 }
 
-.register-icon-link {     //register as worker form ka contact us button size
-  width: 32px;               //register as worker form ka contact us button size
-  height: 32px;                     //register as worker form ka contact us button size
+.register-icon-link {
+  width: 32px;
+  height: 32px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  flex: 0 0 32px;                   //register as worker form ka contact us button size
+  flex: 0 0 32px;
   padding: 0;
   border: 0;
   border-radius: 50%;
-  background: #dcfce7;
+  background: transparent;
   box-shadow: none;
   cursor: pointer;
   transition: transform 0.16s ease, box-shadow 0.16s ease;
@@ -1838,7 +1838,7 @@ text-align: center;
   flex: 0 0 auto;
 }
 
-@media (max-width: 520px) {
+@media (max-width: 650px) {
   .register-contact-label-full { display: none; }
   .register-contact-label-short { display: inline; }
   .register-heading-content {
@@ -1850,13 +1850,31 @@ text-align: center;
     flex: 1 1 auto;
     min-width: 0;
     white-space: nowrap;
-    font-size: 20px;
+    font-size: 18px;
   }
 
   .register-heading-content .register-contact-row {
     margin-left: auto;
-    gap: 6px;
+    gap: 4px;
     flex: 0 0 auto;
+  }
+
+  .register-icon-link {
+    width: 28px;
+    height: 28px;
+    flex-basis: 28px;
+  }
+  .register-icon-link img {
+    width: 24px;
+    height: 24px;
+  }
+  #registerCall img {
+    width: 19px;
+    height: 19px;
+  }
+  #registerWhatsApp img {
+    width: 24px;
+    height: 24px;
   }
 }
 
@@ -3777,7 +3795,7 @@ onkeydown="if(event.key==='Enter'){event.preventDefault();if(validateCustomerPho
      <div class="register-heading-content">
         <h2 data-t="workerRegistration">Worker registration</h2>
  <div class="register-contact-row">
-  <span class="register-contact-label"><span class="register-contact-label-full">Contact us:</span><span class="register-contact-label-short">Helpline:</span></span>
+  <span class="register-contact-label"><span class="register-contact-label-full">Contact us:</span><span class="register-contact-label-short">Contact:</span></span>
 
   <a id="registerCall"
      class="register-icon-link"
@@ -4661,6 +4679,7 @@ if (
 }
 
 function customerStateChanged() {
+  clearPreferredWorker();
   var state = $('customerState').value;
   var districts = Array.from(new Set(
     (DATA.areas || []).filter(function(area) {
@@ -4690,6 +4709,7 @@ renderCards();
 }
 
 function customerDistrictChanged() {
+  clearPreferredWorker();
   var state = $('customerState').value;
   var district = $('customerDistrict').value;
   var cities = Array.from(new Set(
@@ -4717,6 +4737,7 @@ renderCards();
 }
 
 function customerCityChanged() {
+  clearPreferredWorker();
   fillCustomerAreas();
   renderCards();
 
@@ -4726,6 +4747,7 @@ function customerCityChanged() {
 }
 
 function customerAreaChanged() {
+  clearPreferredWorker();
   renderCards();
 
   if (!$('customerArea').value) return;
@@ -5514,6 +5536,7 @@ function openModal(id) {
   var m = $(id);
 
   if (id === 'myBookingModal' || id === 'myStatusModal') {
+    resetLookupModal(id);
     searchModalStartHeight = window.visualViewport
       ? window.visualViewport.height
       : window.innerHeight;
@@ -5525,6 +5548,7 @@ function openModal(id) {
   if (id === 'adminModal') {
   localStorage.setItem('als_admin_panel_open', 'yes');
 }
+
   document.body.classList.add('modal-open');
   document.documentElement.classList.add('modal-open');
 
@@ -5586,6 +5610,16 @@ function closeModal(id) {
   if (!document.querySelector('.modal.open')) {
     document.body.classList.remove('modal-open');
     document.documentElement.classList.remove('modal-open');
+  }
+}
+
+function resetLookupModal(id) {
+  if (id === 'myBookingModal') {
+    $('lookupPhone').value = '';
+    $('myBookingsResult').innerHTML = '';
+  } else if (id === 'myStatusModal') {
+    $('workerStatusPhone').value = '';
+    $('workerStatusResult').innerHTML = '';
   }
 }
 
@@ -5908,11 +5942,14 @@ $('preferredWorkerGender').value =
   workerGender === 'female' ? 'Female' : 'Any';
 
   var photo = safeUrl(w.photoUrl);
+  var initials = String(w.name || 'W').trim().split(/\s+/)
+    .slice(0, 2).map(function(part) { return part.charAt(0); })
+    .join('').toUpperCase();
   $('selectedWorkerSummary').innerHTML =
     '<div class="worker-head">' +
       (photo
-        ? '<img class="avatar" src="' + esc(photo) + '" alt="">'
-        : '<div class="avatar"></div>') +
+        ? '<img class="avatar" src="' + esc(photo) + '" alt="" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><div class="avatar avatar-fallback" hidden>' + esc(initials) + '</div>'
+        : '<div class="avatar avatar-fallback">' + esc(initials) + '</div>') +
       '<div><strong>' + esc(w.name) + '</strong><br>' +
         esc(categoryLabel(w.category)) + '</div>' +
   '</div>' +
@@ -5931,6 +5968,7 @@ $('preferredWorkerGender').value =
 function clearPreferredWorker() {
   requestedWorkerId = '';
   $('selectedWorkerSummary').innerHTML = '';
+  $('preferredWorkerGender').value = 'Any';
   setPreferredWorkerDisplay(false);
 }
   function openCustomerWhatsApp(id){
