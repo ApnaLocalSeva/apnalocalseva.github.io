@@ -939,6 +939,11 @@ body.modal-open {
   overscroll-behavior: contain;
 }
     .dialog{width:min(680px,100%);max-height:92vh;overflow:auto;border-radius:18px;background:#fff;padding:22px;box-shadow:0 20px 60px rgba(0,0,0,0.15)}
+    .legal-body{max-height:68vh;overflow:auto;color:#26384a;font-size:14px;line-height:1.7}
+    .legal-body h3{margin:18px 0 6px;color:var(--blue);font-size:15px}
+    .legal-body p,.legal-body ul{margin:7px 0}
+    .legal-body ul{padding-left:22px}
+    .legal-links{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-top:8px}
     #logoutConfirmModal .dialog {
       #requestArchiveConfirmModal .request-confirm-dialog {
   width: min(360px, 100%);
@@ -1764,6 +1769,10 @@ text-align: center;
   vertical-align: middle;
 }
 
+.register-contact-label-short {
+  display: none;
+}
+
 .register-contact-label {
   font-size: 13px;
   color: var(--ink);
@@ -1781,14 +1790,14 @@ text-align: center;
   border: 0;
   border-radius: 50%;
   background: #dcfce7;
-  box-shadow: 0 4px 12px rgba(22, 131, 76, 0.18);
+  box-shadow: none;
   cursor: pointer;
   transition: transform 0.16s ease, box-shadow 0.16s ease;
 }
 
 .register-icon-link:hover {
   transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(22, 131, 76, 0.25);
+  box-shadow: none;
 }
 
 .register-icon-link:focus-visible {
@@ -1830,19 +1839,27 @@ text-align: center;
 }
 
 @media (max-width: 520px) {
+  .register-contact-label-full { display: none; }
+  .register-contact-label-short { display: inline; }
   .register-heading-content {
-    flex-wrap: wrap;
-    gap: 8px;
+    flex-wrap: nowrap;
+    gap: 6px;
   }
 
   .register-heading-content h2 {
-    flex: 1 1 100%;
+    flex: 1 1 auto;
+    min-width: 0;
+    white-space: nowrap;
+    font-size: 20px;
   }
 
   .register-heading-content .register-contact-row {
-    margin-left: 0;
+    margin-left: auto;
+    gap: 6px;
+    flex: 0 0 auto;
   }
 }
+
 @media (min-width: 651px) {  // dashbaord ke header ki heigth badhane k lie
   .header {
     min-height: 130px;
@@ -3760,7 +3777,7 @@ onkeydown="if(event.key==='Enter'){event.preventDefault();if(validateCustomerPho
      <div class="register-heading-content">
         <h2 data-t="workerRegistration">Worker registration</h2>
  <div class="register-contact-row">
-  <span class="register-contact-label">Contact us:</span>
+  <span class="register-contact-label"><span class="register-contact-label-full">Contact us:</span><span class="register-contact-label-short">Helpline:</span></span>
 
   <a id="registerCall"
      class="register-icon-link"
@@ -3929,7 +3946,7 @@ onkeydown="if(event.key==='Enter'){event.preventDefault();if(validateCustomerPho
   </label>
   <small id="err_profileConsent" class="field-error"></small>
 </section>
-    <section class="step" data-step="5"><div class="formgrid"><div class="field"><label data-t="idType">Identity proof type *</label><select id="regIdType" onchange="idFormatHint()"></select></div><div class="field"><label data-t="idNumber">ID number *</label><input id="regIdNumber" oninput="formatIdInput()"><small id="idFormatHint" class="hint"></small><small id="err_regIdNumber" class="field-error"></small></div><div class="field"><label data-t="verifierAuthority">Verifier authority / relation *</label><select id="regVerifierAuthority"></select></div><div class="field"><label data-t="verifierName">Verifier full name *</label><input id="regVerifierName"></div><div class="field"><label data-t="verifierMobile">Verifier mobile *</label><input id="regVerifierMobile" maxlength="10" inputmode="numeric"></div><div class="field full"><div class="callout" data-t="documentWhatsAppInfo">Form bhejne ke baad apna ID proof aur verifier letter WhatsApp par Application ID ke saath bhejna hoga. Documents aane tak status Pending rahega.</div></div><div id="regError" class="full"></div></div></section>
+    <section class="step" data-step="5"><div class="formgrid"><div class="field"><label data-t="idType">Identity proof type *</label><select id="regIdType"></select><small class="hint" data-t="idProofTypeHelp"></small></div><div class="field"><label data-t="verifierAuthority">Verifier authority / relation *</label><select id="regVerifierAuthority"></select></div><div class="field"><label data-t="verifierName">Verifier full name *</label><input id="regVerifierName"></div><div class="field"><label data-t="verifierMobile">Verifier mobile *</label><input id="regVerifierMobile" maxlength="10" inputmode="numeric"></div><label class="checkpill full"><input id="verifierConsent" type="checkbox" style="width:auto"><span data-t="verifierConsentText">I have the verifier's permission to share their contact details.</span></label><div class="field full"><div class="callout" data-t="documentWhatsAppInfo">ID number or document photo form/WhatsApp par na bhejein. Agency aapse pehchaan check karne ke approved tareeqe ke liye sampark karegi.</div></div><div id="regError" class="full"></div></div></section>
     <div class="step-actions"><button id="stepBack" class="btn outline" onclick="changeStep(-1)" data-t="back">Back</button><button id="stepNext" class="btn primary" onclick="changeStep(1)" data-t="next">Next</button><button id="regSubmit" class="btn primary" style="display:none" onclick="submitRegistration()" disabled data-t="submitRegistration">Submit registration</button></div>
   </div><div id="registerDone" style="display:none"></div></div></div>
   <div id="workerTermsModal" class="modal"
@@ -4126,6 +4143,47 @@ onkeydown="if(event.key==='Enter'){event.preventDefault();if(validateCustomerPho
     </div>
   </div>
 </div>
+<div id="legalInfoModal" class="modal" onclick="if(event.target===this)closeModal('legalInfoModal')">
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="legalInfoTitle" onclick="event.stopPropagation()">
+    <div class="dialog-head"><h2 id="legalInfoTitle">Privacy Policy</h2><button class="close" type="button" onclick="closeModal('legalInfoModal')">×</button></div>
+    <div id="legalPrivacyEn" class="legal-body" style="display:none">
+      <p><b>Last updated: 12 December 2026.</b> Apna Local Seva helps customers contact independent local service providers and helps manage service requests.</p>
+      <h3>Information we use</h3>
+      <p>For a customer request, we use the name, mobile number, service, area, work details and any optional location shared by the customer. For worker registration, we use the worker's contact, age/date of birth, address, service and experience details, the selected type of identity proof, and verifier contact details. We do not ask for or store an identity-document number or a copy through this form. Do not send a full Aadhaar number or an ID photo by WhatsApp.</p>
+      <h3>Why and with whom</h3>
+      <p>We use these details to connect a customer and worker, manage requests and registration, respond to questions or complaints, and protect the service. Relevant request details may be shared with the worker/customer involved so they can contact each other. The website and records use Cloudflare and Google services (including Apps Script, Sheets and Drive). If you contact us through WhatsApp, WhatsApp handles that conversation under its own terms.</p>
+      <h3>Public worker profiles</h3>
+      <p>Agreeing to a public profile is optional and is not required to register. If you agree and an administrator enables your profile, your name, photo, service, skills, experience, service area and rate may appear publicly. A submitted photo is saved only when you give this separate consent; it may be viewable by anyone with its link to support the profile.</p>
+      <h3>Location, browser storage and retention</h3>
+      <p>Sharing a customer's location is optional. The browser may remember the selected language and administrator sign-in state, and may cache the basic site for loading. We keep records while needed to handle registrations, requests, complaints, security and legal matters. There is currently no automatic expiry for all records; ask us to correct or delete your information using the Contact link below. After checking your identity, we will remove or correct it where we can, unless we must retain it for a legal or dispute reason.</p>
+      <h3>Access and contact</h3>
+      <p>Registration and request records are kept in a Google Sheet set to Restricted access and intended for administrator use. To ask what information we hold, correct it, request deletion, or complain, use the call or WhatsApp contact shown on this website. Please do not include Aadhaar or other ID numbers in your message.</p>
+    </div>
+    <div id="legalPrivacyHi" class="legal-body" style="display:none">
+      <p><b>आखिरी बदलाव: 12 दिसंबर 2026.</b> Apna Local Seva ग्राहक को स्थानीय स्वतंत्र कामगार से संपर्क कराने और सेवा अनुरोध संभालने में मदद करता है।</p>
+      <h3>हम कौन-सी जानकारी लेते हैं</h3>
+      <p>ग्राहक से नाम, मोबाइल नंबर, सेवा, इलाका, काम की जानकारी और वैकल्पिक लोकेशन ली जा सकती है। वर्कर से संपर्क, उम्र/जन्म तारीख, पता, सेवा और अनुभव, चुने हुए पहचान-पत्र का प्रकार और जांच करने वाले व्यक्ति का संपर्क लिया जाता है। इस फॉर्म में पहचान-पत्र का नंबर या उसकी कॉपी नहीं मांगी/रखी जाती। पूरा Aadhaar नंबर या ID की फोटो WhatsApp पर न भेजें।</p>
+      <h3>क्यों और किसके साथ</h3>
+      <p>जानकारी का उपयोग ग्राहक और वर्कर का संपर्क कराने, अनुरोध/पंजीयन संभालने, सवाल या शिकायत का जवाब देने और सेवा की सुरक्षा के लिए होता है। जरूरत के अनुसार संबंधित अनुरोध की जानकारी उसी ग्राहक/वर्कर को दी जा सकती है। वेबसाइट और रिकॉर्ड Cloudflare तथा Google सेवाओं (Apps Script, Sheets और Drive सहित) पर चलते हैं। WhatsApp पर बात करने पर उस बातचीत पर WhatsApp की अपनी शर्तें लागू होती हैं।</p>
+      <h3>वर्कर की सार्वजनिक प्रोफाइल</h3>
+      <p>सार्वजनिक प्रोफाइल की सहमति वैकल्पिक है; पंजीयन के लिए जरूरी नहीं। सहमति देने और Admin के प्रोफाइल चालू करने पर नाम, फोटो, सेवा, हुनर, अनुभव, इलाका और रेट सार्वजनिक दिख सकते हैं। अलग सहमति न हो तो फोटो सेव नहीं होगी। प्रोफाइल के लिए दी गई फोटो का लिंक रखने वाला व्यक्ति उसे देख सकता है।</p>
+      <h3>लोकेशन, ब्राउज़र और जानकारी कितने समय रखेंगे</h3>
+      <p>ग्राहक की लोकेशन साझा करना वैकल्पिक है। ब्राउज़र चुनी हुई भाषा और Admin sign-in की स्थिति याद रख सकता है और वेबसाइट का मूल हिस्सा तेज़ी से खोलने के लिए सेव कर सकता है। पंजीयन, अनुरोध, शिकायत, सुरक्षा और कानूनी जरूरत रहने तक रिकॉर्ड रखे जाते हैं। अभी सभी रिकॉर्ड अपने-आप मिटाने की तय अवधि नहीं है। जानकारी देखने, ठीक कराने या हटाने के लिए नीचे दिए Contact link से कहें। पहचान की पुष्टि के बाद, कानूनी या विवाद की जरूरत न हो तो हम उसे ठीक/हटाने की कार्रवाई करेंगे।</p>
+      <h3>पहुंच और संपर्क</h3>
+      <p>पंजीयन और अनुरोध के रिकॉर्ड Restricted access वाली Google Sheet में रखे जाते हैं और Admin के उपयोग के लिए हैं। जानकारी, सुधार, हटाने या शिकायत के लिए वेबसाइट पर दिए Call या WhatsApp संपर्क का उपयोग करें। अपने संदेश में Aadhaar या दूसरे ID नंबर न लिखें।</p>
+    </div>
+    <div id="legalDisclaimerEn" class="legal-body" style="display:none">
+      <p><b>Last updated: 12 December 2026.</b> Apna Local Seva helps customers find and contact independent service providers and coordinates service requests. Workers are intended to provide services independently, not as our employees; the actual legal relationship depends on how the work is arranged and applicable law.</p>
+      <ul><li>The customer and worker decide directly the work, timing, price and payment. The website does not collect service payment.</li><li>Users should confirm the other person's identity, the work and the price before starting. A profile or any check described by us is not a guarantee of skill, safety, conduct or future service.</li><li>For an urgent danger or suspected crime, contact the police/emergency service first; please also tell us so we can review the account or request.</li></ul>
+      <p>This notice explains our role; it does not remove any responsibility that the law places on us or take away a user's legal rights.</p>
+    </div>
+    <div id="legalDisclaimerHi" class="legal-body" style="display:none">
+      <p><b>आखिरी बदलाव: 12 दिसंबर 2026.</b> Apna Local Seva ग्राहक को स्वतंत्र सेवा देने वाले कामगार से ढूंढने और संपर्क करने तथा अनुरोध संभालने में मदद करता है। व्यवस्था का उद्देश्य वर्कर का स्वतंत्र रूप से काम करना है, कर्मचारी के रूप में नहीं; वास्तविक कानूनी संबंध काम की व्यवस्था और लागू कानून पर निर्भर करेगा।</p>
+      <ul><li>काम, समय, आखिरी रेट और भुगतान ग्राहक और वर्कर आपस में तय करते हैं। वेबसाइट सेवा का भुगतान नहीं लेती।</li><li>काम शुरू करने से पहले दोनों एक-दूसरे की पहचान, काम और रेट पक्का करें। प्रोफाइल या हमारे द्वारा बताई गई कोई जांच काम की गुणवत्ता, सुरक्षा, व्यवहार या भविष्य की सेवा की गारंटी नहीं है।</li><li>तुरंत खतरे या अपराध की आशंका पर पहले पुलिस/आपात सेवा से संपर्क करें; हमें भी बताएं ताकि हम खाते या अनुरोध की जांच कर सकें।</li></ul>
+      <p>यह सूचना हमारी भूमिका समझाती है; कानून के तहत हमारी जिम्मेदारी या उपयोगकर्ता के कानूनी अधिकार खत्म नहीं करती।</p>
+    </div>
+  </div>
+</div>
   <script>
   var DATA = {settings:{}, areas:[], categories:[], workers:[], reviews:[], languages:[], translations:{}, options:{}, banners:[]};
   var workerTermsLanguage = '';
@@ -4184,10 +4242,36 @@ function closeCommonServerError() {
   }
 
   function langCode(){ return $('language').value || 'en'; }
+  BASE.en.idProofTypeHelp = 'Choose the type of ID you can show during the agency-arranged identity check. Do not enter or send an ID number or document photo.';
+  BASE.hi.idProofTypeHelp = 'जांच के समय दिखा सकने वाले पहचान पत्र का प्रकार चुनें। नंबर न लिखें और ID की फोटो न भेजें।';
+  BASE.hne.idProofTypeHelp = BASE.hi.idProofTypeHelp;
+  BASE.en.verifierConsentText = "I have the verifier's permission to share their contact details with the agency for verification.";
+  BASE.hi.verifierConsentText = 'मुझे जांच करने वाले व्यक्ति की अनुमति है कि उनका संपर्क नंबर जांच के लिए एजेंसी को दूँ।';
+  BASE.hne.verifierConsentText = BASE.hi.verifierConsentText;
+  BASE.en.documentWhatsAppInfo = 'Do not send an ID number or document photo through this form or WhatsApp. The agency will contact you to arrange an identity check.';
+  BASE.hi.documentWhatsAppInfo = 'इस फॉर्म या WhatsApp पर ID नंबर या दस्तावेज की फोटो न भेजें। पहचान जांच का तरीका तय करने के लिए एजेंसी आपसे संपर्क करेगी।';
+  BASE.hne.documentWhatsAppInfo = BASE.hi.documentWhatsAppInfo;
+  BASE.en.profileConsent = 'Optional: If I agree and the agency approves my profile, selected profile details may be shown publicly. This does not affect registration.';
+  BASE.hi.profileConsent = 'वैकल्पिक: मेरी सहमति और एजेंसी की मंजूरी पर प्रोफाइल की चुनी हुई जानकारी सार्वजनिक दिखाई जा सकती है। इससे रजिस्ट्रेशन पर असर नहीं पड़ेगा।';
+  BASE.hne.profileConsent = BASE.hi.profileConsent;
   function tr(k){
     var l = langCode(), custom = (DATA.translations && DATA.translations[l]) || {};
-    var value = custom[k] || ((BASE[l] || {})[k]) || BASE.en[k] || k;
+    var protectedCopy = ['profileConsent','idProofTypeHelp','verifierConsentText','documentWhatsAppInfo'];
+    var value = protectedCopy.indexOf(k) >= 0
+      ? (((BASE[l] || {})[k]) || BASE.en[k] || k)
+      : (custom[k] || ((BASE[l] || {})[k]) || BASE.en[k] || k);
 return k === 'gps' ? String(value).replace(/^📍\s*/, '') : value;
+  }
+
+  function profileConsentCopy_(){ return tr('profileConsent'); }
+  function showLegalInfo(kind){
+    var en=langCode()==='en', privacy=kind==='privacy';
+    $('legalInfoTitle').textContent=privacy?(en?'Privacy Policy':'गोपनीयता नीति'):(en?'Disclaimer':'अस्वीकरण');
+    $('legalPrivacyEn').style.display=privacy&&en?'block':'none';
+    $('legalPrivacyHi').style.display=privacy&&!en?'block':'none';
+    $('legalDisclaimerEn').style.display=!privacy&&en?'block':'none';
+    $('legalDisclaimerHi').style.display=!privacy&&!en?'block':'none';
+    openModal('legalInfoModal');
   }
   
   function applyLanguage(){
@@ -4482,10 +4566,12 @@ amberBox.innerHTML = amberText
 amberBox.style.display = amberText ? 'flex' : 'none';
     $('emergencyTitle').textContent = s.emergencyTitle || 'Night Emergency';
     $('emergencyNotice').textContent = s.emergencyNotice || '';
-    $('footer').textContent = (s.agencyName || 'Apna Local Seva') + ' • ' + (s.agencyPhone || '');
+    var privacyLabel=langCode()==='en'?'Privacy Policy':'गोपनीयता नीति';
+    var disclaimerLabel=langCode()==='en'?'Disclaimer':'अस्वीकरण';
+    $('footer').innerHTML = esc(s.agencyName || 'Apna Local Seva') + ' • ' + esc(s.agencyPhone || '') + '<div class="legal-links"><a href="#" onclick="showLegalInfo(\'privacy\');return false">' + privacyLabel + '</a><a href="#" onclick="showLegalInfo(\'disclaimer\');return false">' + disclaimerLabel + '</a></div>';
     $('emergencyBar').style.display = DATA.emergencyReady ? 'flex' : 'none';
     $('emergencyModalText').textContent = s.emergencyNotice || '';
-    $('profileConsentLabel').textContent = s.profileConsentText || tr('profileConsent');
+    $('profileConsentLabel').textContent = profileConsentCopy_();
     setWhatsapp();
   }
 
@@ -5940,7 +6026,7 @@ function closeMobileMenu() {
 }
   function openRegister(){
     document.querySelectorAll('#registerModal input:not([type=checkbox]),#registerModal textarea').forEach(function(x){x.value='';});
-    ['regName','regDob','regAge','regPhone','regAddress1','regAddress2','regPincode','regRadius','regLabor','regPhoto','regDescription','regDescription','regIdNumber','regVerifierName','regVerifierMobile'].forEach(function(id){var e=$(id);if(e)e.value='';});
+    ['regName','regDob','regAge','regPhone','regAddress1','regAddress2','regPincode','regRadius','regLabor','regPhoto','regDescription','regDescription','regVerifierName','regVerifierMobile'].forEach(function(id){var e=$(id);if(e)e.value='';});
     ['regGender','regState','regDistrict','regCity','regArea','regCategory','regExperience','regShift','regIdType','regVerifierAuthority'].forEach(function(id){var e=$(id);if(e)e.value='';});
     $('regNight').checked=false;
     renderWorkerSubcategorySkills();
@@ -5958,13 +6044,14 @@ $('termsReadCheck').disabled = true;
 $('termsAgreeButton').disabled = true;
 $('termsAgreeButton').classList.remove('next-step-highlight');
 $('termsReadPill').classList.remove('next-step-highlight');
-    $('profileConsentLabel').textContent = DATA.settings.profileConsentText || tr('profileConsent');
+    $('profileConsentLabel').textContent = profileConsentCopy_();
     $('workerNightInfoNotice').textContent =
   DATA.settings.workerNightInfoText ||
   'Night requests emergency ho sakti hain. Agency pehle aapse availability confirm karegi; har request accept karna zaroori nahi.';
     $('termsAccept').checked = false;
     $('termsAccept').disabled = true;
     $('profileConsent').checked = false;
+    $('verifierConsent').checked = false;
     updateStepUI();
     updateDobLimits();
     updateDobDisplay();
@@ -6060,23 +6147,6 @@ function updateDobLimits() {
 
   input.min = dateForInput(dateYearsAgo(60));
   input.max = dateForInput(dateYearsAgo(14));
-}
-  function idFormatHint(){var t=$('regIdType').value.toLowerCase(),h=$('idFormatHint');if(!h)return;h.textContent=/aadhaar|aadhar/.test(t)?'12 digits':/pan/.test(t)?'Format: ABCDE1234F':/voter/.test(t)?'Format: ABC1234567':/passport/.test(t)?'1 letter + 7 digits':/driving/.test(t)?'State code + RTO + year + number':'ID par chhapa number bina spaces daalein.';}
-
-  function formatIdInput() {
-  var type = $('regIdType').value.toLowerCase();
-  var input = $('regIdNumber');
-
-  if (/aadhaar|aadhar/.test(type)) {
-    input.value = input.value.replace(/\D/g, '').slice(0, 12);
-  } else if (/pan|voter|passport|driving/.test(type)) {
-    input.value = input.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 20);
-  }
-
-  if (validIdNumber()) {
-    $('regVerifierAuthority').focus();
-    guideWorkerRegistrationField();
-  }
 }
 function renderWorkerTermsLanguage() {
   var isEnglish = workerTermsLanguage === 'en';
@@ -6235,11 +6305,11 @@ $('termsAcceptedStatus').style.display = 'flex';
 }
 
   function updateSubmitEnabled(){
-    $('regSubmit').disabled = !($('termsAccept').checked && $('profileConsent').checked);
+    $('regSubmit').disabled = !$('termsAccept').checked;
   }
 
   function validateStep(n){
-    var ids = {1:['regName','regDob','regGender','regPhone'], 2:['regAddress1','regState','regDistrict','regCity','regArea','regPincode'], 3:['regCategory','regExperience','regShift'], 4:[], 5:['regIdType','regIdNumber','regVerifierAuthority','regVerifierName','regVerifierMobile']};
+    var ids = {1:['regName','regDob','regGender','regPhone'], 2:['regAddress1','regState','regDistrict','regCity','regArea','regPincode'], 3:['regCategory','regExperience','regShift'], 4:[], 5:['regIdType','regVerifierAuthority','regVerifierName','regVerifierMobile']};
     for(var i = 0; i < (ids[n] || []).length; i++){
       var el = $(ids[n][i]);
       var error=$('err_'+el.id);if(error)error.textContent='';if(!el.value.trim()){
@@ -6285,7 +6355,7 @@ openWorkerSkillsModal();
     if(n===1){calculateAge();var a=Number($('regAge').value);if(!a||a<14||a>60){$('err_regDob').textContent='Enter a valid DOB. Registration age must be 14–60 years.';return false;}}
     if(n === 2 && !/^\d{6}$/.test($('regPincode').value.replace(/\D/g,''))){var pe=$('err_regPincode');if(!pe){pe=document.createElement('small');pe.id='err_regPincode';pe.className='field-error';$('regPincode').after(pe);}pe.textContent='Please enter your 6 digit PIN code.';return false;}
     if(n === 5 && !/^\d{10}$/.test($('regVerifierMobile').value.replace(/\D/g,''))){var ve=$('err_regVerifierMobile');if(!ve){ve=document.createElement('small');ve.id='err_regVerifierMobile';ve.className='field-error';$('regVerifierMobile').after(ve);}ve.textContent='Please enter verifier 10 digit mobile number.';return false;}
-    if(n===5&&!validIdNumber()){$('err_regIdNumber').textContent='Enter a valid '+$('regIdType').value+' number format.';return false;}
+    if(n===5&&!$('verifierConsent').checked){$('regError').innerHTML='<div class="error">Please confirm that the verifier allowed you to share their contact details.</div>';return false;}
    if (n === 4 && !$('termsAccept').checked) {
   $('err_termsAccept').textContent =
     'Please read and accept (✔) the rules before continue.';
@@ -6310,21 +6380,6 @@ function changeStep(delta) {
     return;
   }
 
-  if (
-    delta > 0 &&
-    activeStep === 4 &&
-    !$('profileConsent').checked
-  ) {
-    $('err_profileConsent').textContent =
-  'Aage badhne ke liye profile consent box me tick (✔) karein.';
-
-    setTimeout(function() {
-      guideWorkerRegistrationField();
-    }, 100);
-
-    return;
-  }
-
   activeStep = Math.max(1, Math.min(5, activeStep + delta));
   $('regError').innerHTML = '';
   updateStepUI();
@@ -6338,7 +6393,7 @@ function changeStep(delta) {
     $('stepBack').style.visibility = activeStep === 1 ? 'hidden' : 'visible';
     $('stepNext').style.display = activeStep === 5 ? 'none' : 'inline-flex';
     $('regSubmit').style.display = activeStep === 5 ? 'inline-flex' : 'none';
-    $('regSubmit').disabled = !($('termsAccept').checked && $('profileConsent').checked);
+    $('regSubmit').disabled = !$('termsAccept').checked;
     workerRegSkippedOptional = {};
 workerRegTouchedFields = {};
 
@@ -6361,9 +6416,9 @@ function workerRegistrationGuideItems() {
       'regExperience', 'regShift', 'regLabor', 'regPhotoFile',
       'regDescription', 'regDescription'
     ],
-    4: ['regNight', 'termsReadButton', 'profileConsent'],
+    4: ['regNight', 'termsReadButton'],
     5: [
-      'regIdType', 'regIdNumber', 'regVerifierAuthority',
+      'regIdType', 'regVerifierAuthority',
       'regVerifierName', 'regVerifierMobile'
     ]
   };
@@ -6423,10 +6478,6 @@ function workerRegistrationGuideComplete(id) {
 
   if (id === 'regPincode') {
     return el.value.replace(/\D/g, '').length === 6;
-  }
-
-  if (id === 'regIdNumber') {
-    return !!el.value.trim() && validIdNumber();
   }
 
   return !!String(el.value || '').trim();
@@ -6573,7 +6624,6 @@ document.addEventListener('input', function(event) {
   }, 0);
 });
 
-function validIdNumber(){var t=$('regIdType').value.toLowerCase(),v=$('regIdNumber').value.replace(/[\s-]/g,'');if(/aadhaar|aadhar/.test(t))return /^\d{12}$/.test(v);if(/pan/.test(t))return /^[A-Z]{5}\d{4}[A-Z]$/i.test(v);if(/voter/.test(t))return /^[A-Z]{3}\d{7}$/i.test(v);if(/passport/.test(t))return /^[A-Z]\d{7}$/i.test(v);if(/driving/.test(t))return /^[A-Z]{2}\d{2}\d{4}\d{7}$/i.test(v);return v.length>=4&&v.length<=24;}
 function isValidIndianMobile(value) {
   var digits = String(value || '').replace(/\D/g, '');
 
@@ -6628,11 +6678,6 @@ function liveClearRegistrationError(el) {
     var age = Number($('regAge').value);
     valid = age >= 14 && age <= 60;
     if (!valid) error.textContent = 'Enter a valid DOB. Registration age must be 14–60 years.';
-  } else if (el.id === 'regIdNumber') {
-    valid = validIdNumber();
-    if (!valid) {
-      error.textContent = 'Enter a valid ' + $('regIdType').value + ' number format.';
-    }
   }
 
   if (valid) error.textContent = '';
@@ -6645,9 +6690,6 @@ document.addEventListener('input', function(event) {
 document.addEventListener('change', function(event) {
   liveClearRegistrationError(event.target);
 
-  if (event.target && event.target.id === 'regIdType') {
-    liveClearRegistrationError($('regIdNumber'));
-  }
 });
 var workerRegistrationPhotoDataUrl = '';
 var workerRegistrationPhotoName = '';
@@ -6758,8 +6800,8 @@ function removeWorkerRegistrationPhoto() {
 }
 
   function submitRegistration(){
-    if(!validateStep(5) || !$('termsAccept').checked || !$('profileConsent').checked){
-      $('regError').innerHTML = '<div class="error">Zaroori fields aur dono consent poore karein.</div>';
+    if(!validateStep(5) || !$('termsAccept').checked){
+      $('regError').innerHTML = '<div class="error">Zaroori fields aur verifier ki permission poori karein.</div>';
       return;
     }
     var dobParts = $('regDob').value.split('-');
@@ -6794,10 +6836,10 @@ otherSkills: $('regDescription').value,
 description: '',
       nightDuty: $('regNight').checked,
       idType: $('regIdType').value,
-      idNumber: $('regIdNumber').value,
       verifierAuthority: $('regVerifierAuthority').value,
       verifierName: $('regVerifierName').value,
       verifierMobile: $('regVerifierMobile').value,
+      verifierConsent: $('verifierConsent').checked,
       termsAccepted: $('termsAccept').checked,
       termsReadToEnd: !$('termsAccept').disabled,
       profileConsent: $('profileConsent').checked
@@ -6810,8 +6852,7 @@ description: '',
       regBtn.textContent = 'Submit registration';
       $('registerForm').style.display = 'none';
       $('registerDone').style.display = 'block';
-      var message = 'Namaste, mera worker registration form submit hua hai. Application ID: ' + r.applicationId + '. Main apna ID proof aur verifier letter bhej raha/rahi hoon.';
-      $('registerDone').innerHTML = '<div class="success"><strong>✅ 👍 Well done! Your application is 100% complete.</strong><br>Form successfully submit ho gaya hai. Application ID: <b>' + esc(r.applicationId) + '</b><br>Registration poora karne ke liye apna ID proof aur verifier ka letter WhatsApp par bhejein. Documents aane tak status Pending rahega.</div><a class="btn green" target="_blank" rel="noopener" href="https://wa.me/' + esc(DATA.settings.whatsappNumber || '919589800192') + '?text=' + encodeURIComponent(message) + '">ID aur verifier letter WhatsApp par bhejein</a>';
+      $('registerDone').innerHTML = '<div class="success"><strong>Registration form submit ho gaya.</strong><br>Application ID: <b>' + esc(r.applicationId) + '</b><br>Abhi ID number ya document photo WhatsApp par na bhejein. Pehchaan jaanch ka tareeqa batane ke liye agency aapse sampark karegi. Jaanch poori hone tak status pending rahega.</div>';
       toast('Worker registration form submit ho gaya.');
     }, function(e){
       regBtn.disabled = false;
@@ -8766,7 +8807,6 @@ return '<div class="admin-row" data-worker-id="' + esc(w.id) + '">' +
   adminWorkerDetailField('Location', location, 'admin-worker-location-wide') +
   adminWorkerDetailField('PIN code', w.pincode, 'admin-worker-address-third') +
   adminWorkerDetailField('ID proof type', w.idType, 'admin-worker-address-third') +
-  adminWorkerDetailField('ID number', w.idNumber, 'admin-worker-address-third') +
   adminWorkerDetailField('Verifier relation / authority', w.verifierAuthority, 'admin-worker-address-third') +
   adminWorkerDetailField('Verifier name', w.verifier, 'admin-worker-address-third') +
   adminWorkerDetailField('Verifier mobile', w.verifierMobile, 'admin-worker-address-third') +
@@ -8794,7 +8834,7 @@ return '<div class="admin-row" data-worker-id="' + esc(w.id) + '">' +
         }).join('') +
       '</select>' +
       '<select id="wdoc_' + esc(w.id) + '">' +
-        ['Awaiting ID and verifier letter', 'Documents received', 'Checked by agency'].
+        ['Identity check pending', 'Identity checked', 'More information needed', 'Police verification pending', 'Police verification received'].
           map(function(value) {
             return '<option ' +
               (String(w.documents) === value ? 'selected' : '') +
